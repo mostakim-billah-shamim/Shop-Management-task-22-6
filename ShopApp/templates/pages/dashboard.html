@@ -1,0 +1,68 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+    Available Products
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="mb-5 text-center">
+    <h1>Available Products</h1>
+    <table class="table align-middle" border="1">
+        <thead>
+            <tr>
+                <th>Serial</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            
+            {% for i in data %}
+
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.name}}</td>
+                <td>
+                    
+                    {% if i.image %}
+                    <img src="{{i.image.url}}" width="150px" height="200px" alt="photo">
+                    {% else %}
+                    <span class="text-muted small">No Photo Available</span>                        
+                    {% endif %}
+                        
+                </td>
+                <td>{{i.category.name}}</td>
+                <td>{{i.price}}</td>
+                <td>{{i.description}}</td>
+                <td>
+                    
+                    {% if request.user.user_type == 'admin' %}
+                    <a class="btn btn-success" href="{% url 'viewProduct' i.id %}">Order</a>
+                    <a class="btn btn-primary" href="{% url 'editProduct' i.id %}">Edit</a>
+                    <a class="btn btn-danger" href="{% url 'deleteProduct' i.id %}">Delete</a>
+                    {% else %}
+                    <a class="btn btn-success" href="{% url 'viewProduct' i.id %}">Order</a>
+                    {% endif %}
+                </td>
+            </tr>
+                
+            {% endfor %}
+                
+        </tbody>
+
+    </table>
+
+
+</div>
+    
+{% endblock body %}
+    
+    

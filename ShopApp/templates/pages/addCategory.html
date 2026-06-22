@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+Add Category    
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="mb-5">
+    <h1>Add Category Here</h1>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label class="form-label">Category Name</label>
+            <input type="text" name="name" class="form-control">
+        </div>
+        
+        <div class="mb-3">
+            <button class="btn btn-success" type="submit">Add Now</button>
+        </div>
+    </form>
+</div>
+    
+{% endblock body %}
+
+    

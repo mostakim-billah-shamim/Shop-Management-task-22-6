@@ -1,0 +1,70 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+    Order List
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="mb-5 text-center">
+    <h1>Order List</h1>
+    <table class="table align-middle" border="1">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>User Name</th>
+                <th>Product Name</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Ordered At</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            
+            {% for i in data %}
+
+            <tr>
+                <td>{{i.id}}</td>
+                <td>{{i.user}}</td>
+                <td>{{i.product.name}}</td>
+                <td>
+                    
+                    {% if i.product.image %}
+                    <img src="{{i.product.image.url}}" width="150px" height="200px" alt="photo">
+                    {% else %}
+                    <span class="text-muted small">No Photo Available</span>                        
+                    {% endif %}
+                        
+                </td>
+                <td>{{i.product.category.name}}</td>
+                <td>{{i.product.price}}</td>
+                <td>{{i.product.description}}</td>
+                <td>{{i.quantity}}</td>
+                <td>{{i.total}}</td>
+                <td>{{i.time|timesince}}</td>
+                <td>
+                    
+                    <a class="btn btn-danger" href="{% url 'DeleteOrder' i.id %}">Delete</a>
+                </td>
+            </tr>
+                
+            {% endfor %}
+                
+        </tbody>
+
+    </table>
+
+
+</div>
+    
+{% endblock body %}
+    
+    

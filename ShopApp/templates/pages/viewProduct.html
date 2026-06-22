@@ -1,0 +1,68 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+    Confirm Order
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="mb-5 text-center">
+    <h1>Confirm Order</h1>
+    <table class="table align-middle" border="1">
+        <thead>
+            <tr>
+                
+                <th>Name</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            
+            
+
+            <tr>
+                
+                <td>{{data.name}}</td>
+                <td>
+                    
+                    {% if data.image %}
+                    <img src="{{data.image.url}}" width="150px" height="200px" alt="photo">
+                    {% else %}
+                    <span class="text-muted small">No Photo Available</span>                        
+                    {% endif %}
+                        
+                </td>
+                <td>{{data.category.name}}</td>
+                <td>{{data.price}}</td>
+                <td>{{data.description}}</td>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <td><input name="quantity" type="number" value="1"></td>
+                    <td>
+                        <button class="btn btn-success" type="submit">Confim</button>
+                        <a class="btn btn-danger" href="{% url 'dashboard' %}">Cancel</a>
+                    </td>
+                </form>
+                
+            </tr>
+                
+            
+                
+        </tbody>
+
+    </table>
+
+
+</div>
+    
+{% endblock body %}
+    
+    
