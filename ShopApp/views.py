@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from django.contrib.auth import authenticate,login, logout
 from django.contrib.auth.decorators import login_required
 from .models import *
+from django.contrib import messages
 
 
 
@@ -31,6 +32,7 @@ def RegPage(request):
         email_exist= UserModel.objects.filter(email=email)
 
         if user_exist or email_exist:
+            messages.error(request, "User or Email already exists. Try again")
             return redirect('login')
         if password == con_password:
             UserModel.objects.create_user(
@@ -39,6 +41,7 @@ def RegPage(request):
                 email=email,
                 password=password,
             )
+            messages.success(request, "Registration Successful. Please login now")
             return redirect("login")            
         
     return render(request, 'auth/registration.html')
@@ -54,11 +57,13 @@ def LoginPage(request):
 
         if user:
             login(request, user)
+            messages.success(request, "Login Successfully")
             return redirect('dashboard')
     return render(request, 'auth/login.html')
 
 def LogoutPage(request):
     logout(request)
+    messages.warning(request, "Login Again!!")
     return redirect("dashboard")
 
 
@@ -77,6 +82,7 @@ def categoryPage(request):
             CategoryModel.objects.create(
                 name=name
             )
+            messages.success(request, "Category Added Successfully")
             return redirect('addCategory')
     return render(request, 'pages/addCategory.html')
 
@@ -101,6 +107,7 @@ def ProductPage(request):
             description=description,
             image=image
         )
+        messages.success(request, "Product Added Successfully")
         return redirect("dashboard")
     cont={'data':data}     
         
@@ -121,7 +128,8 @@ def EditProductPage(request,id):
             data.category_id = request.POST.get('category')
         if request.FILES.get('image'):
             data.image = request.FILES.get('image')
-        data.save()        
+        data.save()
+        messages.success(request, "Product Updated")        
         return redirect("dashboard")
     cont={'data':data, 'cdata':cdata} 
         
@@ -130,6 +138,7 @@ def EditProductPage(request,id):
 
 def DeleteProductPage(request,id):
     ProductModel.objects.get(id=id).delete()
+    messages.warning(request, "Product Deleted")
     return redirect('dashboard')
 
 
@@ -149,6 +158,7 @@ def viewProduct(request,id):
             status='pending',
             total=total
         )
+        messages.success(request, "Thanks for choosing us.")
         return redirect('orderlist')
     cont={'data': pdata}
     return render(request, 'pages/viewProduct.html', cont)
@@ -165,6 +175,7 @@ def OrderListPage(request):
 
 def DeleteOrderPage(request,id):
     OrderModel.objects.get(id=id).delete()
+    messages.warning(request, "Order Deleted!!!")
     return redirect('orderlist')
 
 

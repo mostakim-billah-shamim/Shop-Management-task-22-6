@@ -1,0 +1,13 @@
+<div class="container mb-2 text-center">
+    {% if messages %}
+
+{% for i in messages %}
+<div class="alert alert-success fw-bold" role="alert">
+    {{i}}
+</div>
+
+{% endfor %}
+
+
+{% endif %}
+</div>
