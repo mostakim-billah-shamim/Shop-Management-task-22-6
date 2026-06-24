@@ -166,7 +166,7 @@ def viewProduct(request,id):
 @login_required
 def OrderListPage(request):
     if request.user.user_type == "admin":
-        data=OrderModel.objects.all()
+        data=OrderModel.objects.all().order_by('user')
     else:
         data=OrderModel.objects.filter(user=request.user)
     

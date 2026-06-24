@@ -10,6 +10,14 @@
 
 <div class="mb-5 text-center">
     <h1>Order List</h1>
+    
+    {% regroup data by user as user_order_list %}
+
+    
+    {% for group in user_order_list %}
+        
+    
+        <h1 class="badge bg-success">Order Placed by: {{ group.grouper.username }}</h1>
     <table class="table align-middle" border="1">
         <thead>
             <tr>
@@ -29,7 +37,7 @@
 
         <tbody>
             
-            {% for i in data %}
+            {% for i in group.list %}
 
             <tr>
                 <td>{{i.id}}</td>
@@ -61,6 +69,7 @@
         </tbody>
 
     </table>
+    {% endfor %}
 
 
 </div>
