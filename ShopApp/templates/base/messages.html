@@ -1,13 +1,15 @@
 <div class="container mb-2 text-center">
     {% if messages %}
 
-{% for i in messages %}
-<div class="alert alert-success fw-bold" role="alert">
-    {{i}}
-</div>
+    {% for i in messages %}
+    <div class="alert alert-{% if i.tags == 'error' %}danger{% else %}{{ i.tags }}{% endif %} alert-dismissible fade show text-center fw-bold shadow-sm"
+        role="alert">
+        <h4>{{ i }}</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
 
-{% endfor %}
+    {% endfor %}
 
 
-{% endif %}
+    {% endif %}
 </div>

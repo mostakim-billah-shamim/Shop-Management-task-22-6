@@ -44,7 +44,7 @@ def RegPage(request):
             messages.success(request, "Registration Successful. Please login now")
             return redirect("login")            
         
-    return render(request, 'auth/registration.html')
+    return render(request, 'auth/registration.html')   
 
 
 
