@@ -2,7 +2,7 @@
 
 
 {% block title %}
-    Order List
+Order List
 {% endblock title %}
 
 
@@ -10,14 +10,14 @@
 
 <div class="mb-5 text-center">
     <h1>Order List</h1>
-    
+
     {% regroup data by user as user_order_list %}
 
-    
+
     {% for group in user_order_list %}
-        
-    
-        <h1 class="badge bg-success">Order Placed by: {{ group.grouper.username }}</h1>
+
+
+    <h1 class="badge bg-success">Order Placed by: {{ group.grouper.username }}</h1>
     <table class="table align-middle" border="1">
         <thead>
             <tr>
@@ -31,12 +31,13 @@
                 <th>Quantity</th>
                 <th>Total</th>
                 <th>Ordered At</th>
+                <th>Status</th>
                 <th>Action</th>
             </tr>
         </thead>
 
         <tbody>
-            
+
             {% for i in group.list %}
 
             <tr>
@@ -44,13 +45,13 @@
                 <td>{{i.user}}</td>
                 <td>{{i.product.name}}</td>
                 <td>
-                    
+
                     {% if i.product.image %}
                     <img src="{{i.product.image.url}}" width="150px" height="200px" alt="photo">
                     {% else %}
-                    <span class="text-muted small">No Photo Available</span>                        
+                    <span class="text-muted small">No Photo Available</span>
                     {% endif %}
-                        
+
                 </td>
                 <td>{{i.product.category.name}}</td>
                 <td>{{i.product.price}}</td>
@@ -58,14 +59,30 @@
                 <td>{{i.quantity}}</td>
                 <td>{{i.total}}</td>
                 <td>{{i.time|timesince}}</td>
+                <td class=" {% if i.status == 'Pending' %}
+                    text-warning
+                    {% elif i.status == 'Procesing' %}
+                        text-info
+                    {% elif i.status == 'Completed' %}
+                        text-success
+                    {% else %}
+                    text-danger
+                    {% endif %}">{{i.status}}</td>
                 <td>
-                    
+
                     <a class="btn btn-danger" href="{% url 'DeleteOrder' i.id %}">Delete</a>
+
+                    {% if request.user.user_type == 'admin' %}
+                    <a class="btn btn-success" href="{% url 'p_status' i.id %}">Processing</a>
+                    <a class="btn btn-info" href="{% url 'c_status' i.id %}">Completed</a>
+                    <a class="btn btn-danger" href="{% url 'ca_status' i.id %}">Cancel</a>
+                    {% endif %}
+
                 </td>
             </tr>
-                
+
             {% endfor %}
-                
+
         </tbody>
 
     </table>
@@ -73,7 +90,5 @@
 
 
 </div>
-    
+
 {% endblock body %}
-    
-    

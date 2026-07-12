@@ -27,7 +27,9 @@ class ProductModel(models.Model):
 class OrderModel(models.Model):
     status = [
         ('pending', 'Pending'),
-        ('complete', 'Complete')
+        ('procesing', 'Procesing'),
+        ('completed', 'Completed'),
+        ('cancel', 'Cancel')
     ]
     user = models.ForeignKey(UserModel, on_delete=models.CASCADE, null=True)
     product = models.ForeignKey(ProductModel, on_delete=models.CASCADE, null=True)

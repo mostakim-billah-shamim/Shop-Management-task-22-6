@@ -18,5 +18,8 @@ urlpatterns = [
 
     path('viewProduct/<str:id>/', viewProduct, name='viewProduct'),
     path('orderlist/', OrderListPage, name='orderlist'),
+    path('p_status/<str:id>/', p_statusPage, name='p_status'),
+    path('c_status/<str:id>/', c_statusPage, name='c_status'),
+    path('ca_status/<str:id>/', ca_statusPage, name='ca_status'),
     path('DeleteOrder/<str:id>/', DeleteOrderPage, name='DeleteOrder'),
 ]

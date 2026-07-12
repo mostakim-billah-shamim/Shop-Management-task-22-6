@@ -155,7 +155,7 @@ def viewProduct(request,id):
             user=request.user,
             product=pdata,
             quantity=quantity,
-            status='pending',
+            status='Pending',
             total=total
         )
         messages.success(request, "Thanks for choosing us.")
@@ -179,5 +179,27 @@ def DeleteOrderPage(request,id):
     return redirect('orderlist')
 
 
+
+
+def p_statusPage(request, id):
+    data=OrderModel.objects.get(id=id)
+    if data:
+        data.status = 'Procesing'
+        data.save()
+    return redirect('orderlist')
+
+def c_statusPage(request, id):
+    data=OrderModel.objects.get(id=id)
+    if data:
+        data.status = 'Completed'
+        data.save()
+    return redirect('orderlist')
+
+def ca_statusPage(request, id):
+    data=OrderModel.objects.get(id=id)
+    if data:
+        data.status = 'Cancel'
+        data.save()
+    return redirect('orderlist')
 
 # Create your views here.
